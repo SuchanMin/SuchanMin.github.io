@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Portfolio | Suchanjira Wongsakul</title>
+<title>Portfolio | Suchanchira Wongsakul</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 :root{
   --violet:#6c63ff;--violet-d:#6a4fb3;--lilac:#decaff;--ink:#333;--muted:#777;
-  --surf:rgba(255,255,255,.78);--surf2:#fff;--bd:#efe6ff;--chip:#f4eeff;
+  --surf:rgba(255,255,255,.82);--surf2:#fff;--bd:#efe6ff;--chip:#f4eeff;
   --act:linear-gradient(90deg,#fce3ff,#dcdfff);--ok:#2fb67c;--warn:#f2a33a;
 }
 html[data-theme=dark]{
-  --ink:#ecebff;--muted:#a9a6c9;--surf:rgba(36,28,77,.78);--surf2:#241c4d;--bd:#3a3070;--chip:#33297a;
+  --ink:#ecebff;--muted:#a9a6c9;--surf:rgba(36,28,77,.82);--surf2:#241c4d;--bd:#3a3070;--chip:#33297a;
   --act:linear-gradient(90deg,#4b2f86,#33307a);--violet:#9a93ff;--violet-d:#d0c0ff;--lilac:#4a3f87;
 }
 *{box-sizing:border-box}
@@ -29,11 +29,7 @@ a{color:#a770ef;text-decoration:none;transition:.3s}
 a:hover{color:#e06be8}
 p,li{line-height:1.7}
 
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes drift{to{transform:translate(90px,70px) scale(1.25)}}
-@keyframes rot{to{--a:360deg}}
-@keyframes breathe{50%{transform:scale(1.12);opacity:.65}}
-@keyframes shimmer{to{background-position:-300% 0}}
 @keyframes blink{50%{opacity:0}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,182,124,.5)}100%{box-shadow:0 0 0 10px rgba(47,182,124,0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -52,9 +48,9 @@ p,li{line-height:1.7}
   position:fixed;top:0;left:0;right:0;height:58px;z-index:60;
   display:flex;justify-content:space-between;align-items:center;
   padding:0 clamp(14px,3vw,34px);
-  background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)
+  background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)
 }
-html[data-theme=dark] .top{background:rgba(25,19,54,.88)}
+html[data-theme=dark] .top{background:rgba(25,19,54,.9)}
 .logo{font-family:"Sarabun",sans-serif;font-size:21px;font-weight:700;letter-spacing:.02em;cursor:pointer;color:var(--violet-d)}
 .tools{display:flex;gap:8px;align-items:center}
 .lang{display:flex;border:1px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--surf2)}
@@ -82,63 +78,64 @@ html[data-theme=dark] .lang button.on{color:#120c33}
 
 /* sections */
 .stage{position:relative;z-index:3;display:block;width:100%}
-.panel{position:relative;width:100%;padding:60px clamp(18px,6vw,84px) 52px;scroll-margin-top:110px}
+.panel{position:relative;width:100%;padding:56px clamp(18px,5vw,72px);scroll-margin-top:110px;overflow:hidden}
 .panel:nth-child(even){background:rgba(255,255,255,.25)}
 html[data-theme=dark] .panel:nth-child(even){background:rgba(20,15,48,.18)}
 .inner{margin:0 auto;width:100%;max-width:1160px;position:relative;z-index:2}
 .ghost{
-  position:absolute;right:4vw;top:24px;font-size:clamp(70px,13vw,180px);
-  font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(160,130,255,.2);
+  position:absolute;right:3vw;top:44px;font-size:clamp(68px,11vw,150px);
+  font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(160,130,255,.14);
   pointer-events:none;user-select:none;z-index:1
 }
 .kicker{letter-spacing:.22em;font-size:13px;color:var(--violet);text-transform:uppercase;margin:0 0 4px;font-weight:600}
 .ptitle{
-  font-size:clamp(28px,4vw,48px);margin:0 0 20px;font-weight:700;line-height:1.15;
+  font-size:clamp(28px,4vw,46px);margin:0 0 20px;font-weight:700;line-height:1.15;
   background:linear-gradient(90deg,#6a4fb3,#9878cf);-webkit-background-clip:text;background-clip:text;color:transparent
 }
 .hint{font-size:13px;color:var(--muted)}
 
 /* hero */
-#p0{padding-top:38px;padding-bottom:54px;min-height:calc(100vh - 112px);display:flex;align-items:center}
-.hero{display:grid;grid-template-columns:minmax(220px,.75fr) 1.45fr;gap:clamp(24px,5vw,72px);align-items:center;width:100%}
-.photo-col{position:relative;display:grid;place-items:center;padding:8px}
+#p0{padding-top:28px;padding-bottom:44px;min-height:calc(100vh - 112px);display:flex;align-items:center}
+.hero{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
+.photo-col{position:relative;display:flex;justify-content:center;align-items:center;padding:4px}
 .halo,.polaroid,.orb{display:none!important}
 .frame{
-  position:relative;z-index:1;width:min(100%,300px);aspect-ratio:4/5;
-  border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(100,80,150,.16);background:var(--surf2)
+  position:relative;z-index:1;width:100%;max-width:270px;aspect-ratio:4/5;
+  border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(100,80,150,.18);
+  background:var(--surf2);border:1px solid var(--bd)
 }
-.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;cursor:zoom-in}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;cursor:zoom-in}
 .info-col{min-width:0}
 .open{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#e8fff4;color:#1b8a5c;font-size:14px;font-weight:600;border:1px solid #bdecd5}
 .open i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
-.hello{margin:14px 0 0;font-size:clamp(16px,1.5vw,20px);color:var(--muted)}
+.hello{margin:12px 0 0;font-size:clamp(15px,1.4vw,19px);color:var(--muted)}
 h1{
-  margin:2px 0 0;font-size:clamp(30px,4.2vw,58px);line-height:1.15;font-weight:700;
+  margin:2px 0 0;font-size:clamp(28px,3.8vw,52px);line-height:1.15;font-weight:700;
   background:linear-gradient(90deg,#6a4fb3,#9878cf);-webkit-background-clip:text;background-clip:text;color:transparent;
   word-break:break-word
 }
-.headline{margin:8px 0 0;font-size:clamp(15px,1.4vw,19px);color:var(--violet-d)}
-.typed{margin:6px 0 0;font-size:clamp(17px,1.8vw,23px);font-weight:600;color:#7a5fe0;min-height:32px}
+.headline{margin:8px 0 0;font-size:clamp(14.5px,1.35vw,18px);color:var(--violet-d)}
+.typed{margin:6px 0 0;font-size:clamp(16.5px,1.7vw,22px);font-weight:600;color:#7a5fe0;min-height:30px}
 html[data-theme=dark] .typed{color:#c9b8ff}
 .caret{animation:blink .8s steps(1) infinite;color:#e06be8}
 
-/* buttons - strict sizing so text never blows up */
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+/* buttons */
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   flex:0 0 auto;width:auto;max-width:100%;
   border:0;cursor:pointer;font-family:"Sarabun",sans-serif;font-weight:600;
   padding:10px 18px;border-radius:999px;font-size:14px;line-height:1.25;
-  white-space:nowrap;transition:transform .15s ease,box-shadow .2s ease
+  transition:transform .15s ease,box-shadow .2s ease
 }
 .btn.primary{background:linear-gradient(90deg,#a770ef,#6c63ff);color:#fff;box-shadow:0 4px 12px rgba(108,99,255,.22)}
 .btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(108,99,255,.3);color:#fff}
 .btn.ghost{background:var(--surf2);color:var(--violet-d);border:1px solid var(--bd)}
 .btn.ghost:hover{transform:translateY(-2px);background:var(--chip)}
 
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
 .stat{background:var(--surf);backdrop-filter:blur(10px);border-radius:18px;padding:14px 10px;text-align:center;border:1px solid var(--bd)}
-.stat b{display:block;font-size:clamp(22px,2.8vw,34px);color:var(--violet)}
+.stat b{display:block;font-size:clamp(22px,2.6vw,32px);color:var(--violet)}
 .stat span{font-size:13px;color:var(--muted)}
 
 /* shared */
@@ -194,17 +191,17 @@ html[data-theme=dark] .chip.on{color:#120c33}
 .ok{background:var(--ok)}.mid{background:var(--warn)}.low{background:#e66}
 
 /* projects */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
 .proj{
-  display:grid;grid-template-columns:130px 1fr;border-radius:24px;overflow:hidden;
+  display:grid;grid-template-columns:120px 1fr;border-radius:24px;overflow:hidden;
   background:var(--surf2);border:1px solid var(--bd);box-shadow:0 6px 20px rgba(120,100,170,.08)
 }
 .pthumb{
-  min-height:200px;display:grid;place-items:center;font-size:clamp(48px,5vw,72px);
+  min-height:190px;display:grid;place-items:center;font-size:clamp(46px,5vw,68px);
   background:linear-gradient(135deg,#fce3ff,#dcdfff,#c9d9ff)
 }
 html[data-theme=dark] .pthumb{background:linear-gradient(135deg,#4b2f86,#33307a,#2a4b8d)}
-.pbody{padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.pbody{padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .pbody h3{margin:0;font-size:clamp(18px,1.8vw,22px);color:var(--violet-d)}
 .pbody p{margin:0;font-size:14.5px}
 .team-badge{
@@ -269,15 +266,18 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding-bottom:16px}
   .top{height:56px}
   .dock{top:56px;justify-content:flex-start;padding:7px 10px}
   .dot,.dot.on{padding:7px 11px;font-size:13px}
-  .panel{padding:46px 20px}
-  #p0{min-height:0;padding-top:34px;padding-bottom:44px}
-  .hero,.two,.cards,.proj,.contact{grid-template-columns:1fr}
-  .pthumb{min-height:130px}
-  .photo-col{padding:0 0 12px}
-  .frame{width:min(60vw,240px)}
+  .panel{padding:44px 20px}
+  #p0{min-height:0;padding-top:28px;padding-bottom:40px}
+  .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .info-col{display:flex;flex-direction:column;align-items:center;width:100%}
+  .btns{justify-content:center}
+  .two,.cards,.proj,.contact{grid-template-columns:1fr}
+  .pthumb{min-height:120px}
+  .photo-col{padding:0 0 8px;width:100%}
+  .frame{width:min(56vw,220px)}
   .fitbox{grid-template-columns:1fr;justify-items:center}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ghost{top:12px;right:12px;font-size:72px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .ghost{top:14px;right:14px;font-size:64px}
   .hline{grid-template-columns:1fr;padding-top:0}
   .hline::before,.step::before{display:none}
 }
@@ -325,7 +325,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding-bottom:16px}
         <div class="btns">
           <button class="btn primary" data-go="7" data-th="📩 ติดต่อฉัน" data-en="📩 Contact me"></button>
           <button class="btn ghost" data-go="2" data-th="🎯 ฉันเหมาะกับงานคุณไหม?" data-en="🎯 Am I your fit?"></button>
-          <button class="btn ghost" onclick="window.print()" data-th="⬇ PDF" data-en="⬇ PDF"></button>
         </div>
         <div class="stats">
           <div class="stat"><b data-count="12">0</b><span data-th="ทักษะ" data-en="Skills"></span></div>
@@ -399,7 +398,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding-bottom:16px}
       <p class="kicker" data-th="ผลงานที่ผ่านมา" data-en="Selected work"></p>
       <h2 class="ptitle" data-th="ผลงาน" data-en="Projects"></h2>
       <div class="cards">
-        <!-- โปรเจกต์เดิม (Figma) -->
         <div class="proj">
           <div class="pthumb">👗</div>
           <div class="pbody">
@@ -415,7 +413,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding-bottom:16px}
           </div>
         </div>
 
-        <!-- โปรเจกต์กลุ่มที่ 1: ระบบจองห้องปฏิบัติการคอมพิวเตอร์ -->
         <div class="proj">
           <div class="pthumb">💻</div>
           <div class="pbody">
@@ -432,7 +429,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding-bottom:16px}
           </div>
         </div>
 
-        <!-- โปรเจกต์กลุ่มที่ 2: เว็บไซต์ร้านคาเฟ่ -->
         <div class="proj">
           <div class="pthumb">☕</div>
           <div class="pbody">
