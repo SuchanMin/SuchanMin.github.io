@@ -1,192 +1,425 @@
-
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio </title>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun&family=Great+Vibes&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: "Sarabun", sans-serif;
-      margin: 0; padding: 0;
-      background: linear-gradient(180deg, #fefaff 0%, #e9e6ff 50%, #f6f9ff 100%);
-      color: #333;
-      overflow-x: hidden;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio | Suchanjira Wongsakul</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#6c63ff; --violet-d:#6a4fb3; --pink:#fcb2ff; --lilac:#decaff;
+  --ink:#333; --muted:#777; --card:rgba(255,255,255,.82); --ok:#2fb67c; --warn:#f2a33a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:"Sarabun",sans-serif;margin:0;color:var(--ink);overflow-x:hidden;
+  background:linear-gradient(180deg,#fefaff 0%,#e9e6ff 50%,#f6f9ff 100%);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(circle at top center,rgba(255,255,255,.8),transparent 70%),
+             url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation:sparkle 10s infinite linear;
+}
+@keyframes sparkle{from{background-position:0 0,0 0}to{background-position:1000px 1000px,0 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,182,124,.5)}100%{box-shadow:0 0 0 10px rgba(47,182,124,0)}}
 
-    /* ✨ เอฟเฟกต์แสงนางฟ้า */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(circle at top center, rgba(255,255,255,0.8), transparent 70%),
-                  url('https://www.transparenttextures.com/patterns/stardust.png');
-      animation: sparkle 10s infinite linear;
-      z-index: -1;
-    }
-    @keyframes sparkle {
-      0% { background-position: 0 0, 0 0; }
-      100% { background-position: 1000px 1000px, 0 0; }
-    }
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:50;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:10px 14px;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);
+  border-bottom:1px solid #eadfff;
+}
+nav a{padding:6px 12px;border-radius:999px;font-size:14px;color:#5b4b9a;text-decoration:none;transition:.25s}
+nav a:hover{background:#f1e8ff}
+nav a.active{background:linear-gradient(90deg,#fce3ff,#dcdfff);color:var(--violet-d);font-weight:600;box-shadow:0 0 8px rgba(180,150,255,.4)}
+.lang{margin-left:8px;display:flex;border:1px solid var(--lilac);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;color:#6a4fb3}
+.lang button.on{background:var(--violet);color:#fff}
 
-    .container {
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 30px;
-      background: rgba(255,255,255,0.8);
-      border-radius: 20px;
-      box-shadow: 0 8px 30px rgba(200,180,255,0.4);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 1.5s ease-in;
-    }
+.container{
+  max-width:880px;margin:24px auto;padding:30px;background:var(--card);border-radius:20px;
+  box-shadow:0 8px 30px rgba(200,180,255,.4);backdrop-filter:blur(10px);animation:fadeUp 1s ease-out;
+}
+section{margin-top:44px}
+h2{border-bottom:2px solid var(--lilac);padding-bottom:6px;color:var(--violet);text-shadow:0 0 5px rgba(200,200,255,.3);margin:0 0 16px}
+p,li{line-height:1.7}
+a{color:#a770ef;text-decoration:none;transition:.3s}
+a:hover{color:#e06be8}
 
-    header {
-      text-align: center;
-      padding: 20px 0;
-    }
+/* HERO */
+header{text-align:center;padding:10px 0}
+.avatar{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #fff;
+  box-shadow:0 0 15px rgba(255,200,255,.7);animation:float 3s ease-in-out infinite;cursor:zoom-in}
+h1{margin:14px 0 4px;font-size:28px;color:var(--violet-d)}
+html[lang=en] h1{font-family:"Great Vibes","Sarabun",cursive;font-size:38px;font-weight:400}
+.headline{color:#5b4b9a;margin:0}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:999px;
+  background:#e8fff4;color:#1b8a5c;font-size:14px;font-weight:600;border:1px solid #bdecd5}
+.open i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;cursor:pointer;font:inherit;padding:9px 18px;border-radius:999px;transition:.25s;font-size:14px}
+.btn.primary{background:linear-gradient(90deg,#a770ef,#6c63ff);color:#fff;box-shadow:0 4px 14px rgba(108,99,255,.35)}
+.btn.ghost{background:#fff;color:var(--violet-d);border:1px solid var(--lilac)}
+.btn:hover{transform:translateY(-2px)}
+.tag{display:inline-block;background:linear-gradient(90deg,#fce3ff,#e8eaff);color:#555;padding:5px 11px;border-radius:12px;
+  font-size:13px;margin:3px;box-shadow:0 0 5px rgba(180,150,255,.3)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.stat{background:#fff;border-radius:14px;padding:12px;text-align:center;border:1px solid #efe6ff}
+.stat b{display:block;font-size:22px;color:var(--violet)}
+.stat span{font-size:13px;color:var(--muted)}
 
-    img.avatar {
-      width: 130px; height: 130px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 0 15px rgba(255, 200, 255, 0.7);
-      border: 3px solid #fff;
-      animation: float 3s ease-in-out infinite;
-    }
+/* TABS / SKILLS */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--lilac);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px;color:#5b4b9a;transition:.2s}
+.chip.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.skill{background:#fff;border:1px solid #efe6ff;border-radius:14px;padding:12px 14px;cursor:pointer;transition:.25s}
+.skill:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(160,130,255,.25)}
+.skill .row{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.bar{height:8px;background:#eee8ff;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fcb2ff,#6c63ff);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.skill small{display:none;color:var(--muted);margin-top:6px}
+.skill.open small{display:block}
+.endorse{border:0;background:#f4eeff;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:13px;color:#6a4fb3}
+.endorse.done{background:#ffe3f2;color:#d6339a}
+.hint{font-size:13px;color:var(--muted)}
 
-    h1 {
-      margin: 15px 0 5px;
-      font-size: 26px;
-      color: #6a4fb3;
-      font-family: "Great Vibes", cursive;
-    }
+/* FIT CHECKER */
+.fit{background:#fff;border:1px solid #efe6ff;border-radius:16px;padding:18px}
+.fit .top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:conic-gradient(var(--violet) calc(var(--p)*1%),#eee8ff 0);transition:.6s}
+.ring div{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;color:var(--violet)}
+.verdict{font-weight:700;font-size:18px}
+.need{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.need .track{position:relative;height:10px;background:#eee8ff;border-radius:99px}
+.need .have{position:absolute;inset:0 auto 0 0;border-radius:99px;transition:width .8s}
+.need .mark{position:absolute;top:-4px;width:3px;height:18px;background:#333;border-radius:2px}
+.ok{background:var(--ok)}.mid{background:var(--warn)}.low{background:#e66}
 
-    h2 {
-      border-bottom: 2px solid #decaff;
-      padding-bottom: 5px;
-      margin-top: 35px;
-      color: #6c63ff;
-      text-shadow: 0 0 5px rgba(200,200,255,0.3);
-    }
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #efe6ff;border-radius:16px;overflow:hidden;cursor:pointer;transition:.25s;text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(160,130,255,.3)}
+.card .thumb{height:130px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#fce3ff,#dcdfff)}
+.card .body{padding:12px 14px}
+.card h3{margin:0 0 4px;font-size:16px;color:var(--violet-d)}
+.card.soon{opacity:.6;cursor:default}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;border:1px solid #efe6ff;transition:.25s}
+.gallery figure:hover{transform:scale(1.03)}
+.gallery img{width:100%;height:220px;object-fit:cover;display:block}
+.gallery figcaption{padding:8px 10px;font-size:13px;color:var(--muted)}
 
-    p, li { line-height: 1.7; }
+/* TIMELINE */
+.tl{position:relative;padding-left:26px;border-left:3px solid var(--lilac)}
+.tl-item{position:relative;margin-bottom:12px;background:#fff;border:1px solid #efe6ff;border-radius:14px;padding:10px 14px;cursor:pointer;transition:.2s}
+.tl-item::before{content:"";position:absolute;left:-36px;top:16px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--violet)}
+.tl-item.current::before{background:var(--violet)}
+.tl-item:hover{box-shadow:0 4px 14px rgba(160,130,255,.25)}
+.tl-item b{color:var(--violet-d)}
+.tl-item .more{display:none;color:var(--muted);font-size:14px;margin-top:4px}
+.tl-item.open .more{display:block}
 
-    ul { padding-left: 25px; }
+/* CONTACT */
+.contact{display:grid;gap:10px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #efe6ff;border-radius:14px;padding:10px 14px;flex-wrap:wrap}
 
-    a {
-      color: #a770ef;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    a:hover {
-      color: #fcb2ff;
-      text-shadow: 0 0 8px #ffc2ff;
-    }
+/* MODAL / LIGHTBOX / TOAST */
+.overlay{position:fixed;inset:0;background:rgba(40,25,80,.55);display:none;place-items:center;z-index:100;padding:16px}
+.overlay.show{display:grid;animation:fadeUp .25s}
+.modal{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:24px;position:relative;max-height:90vh;overflow:auto}
+.modal h3{margin-top:0;color:var(--violet-d)}
+.x{position:absolute;right:12px;top:10px;border:0;background:#f4eeff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px}
+#lightbox img{max-width:94vw;max-height:88vh;border-radius:14px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#3b2f6b;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:200;pointer-events:none;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 
-    .tag {
-      display: inline-block;
-      background: linear-gradient(90deg, #fce3ff, #e8eaff);
-      color: #555;
-      padding: 5px 10px;
-      border-radius: 12px;
-      font-size: 13px;
-      margin: 3px;
-      box-shadow: 0 0 5px rgba(180,150,255,0.3);
-    }
-
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: #777;
-      margin-top: 40px;
-      padding: 15px 0;
-      border-top: 1px solid #ddd;
-    }
-
-    /* ✨ เอฟเฟกต์เคลื่อนไหว */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-  </style>
+footer{text-align:center;font-size:13px;color:var(--muted);margin-top:44px;padding:15px 0 0;border-top:1px solid #ddd}
+@media(max-width:560px){.container{margin:10px;padding:18px}.need{grid-template-columns:80px 1fr 48px}}
+@media print{
+  nav,.btns,#toast,body::before,.endorse,.chips{display:none!important}
+  .container{box-shadow:none;margin:0;background:#fff;animation:none}
+  .avatar{animation:none}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <img class="avatar" src="c:\Users\StealMS\Documents\งานปี 2\โปรไฟแนะนำ.jpg" alt="avatar">
-      <h1>ชื่อ นางสาว สุจรรย์จิรา วงค์สกูล</h1>
-      <p>สนใจด้าน AI, code , การออกแบบ , การทำธุรกิจทางด้านIT
-    </header>
-
-    <section id="profile">
-      <h2>1. แนะนำตัว (Introduction / Profile)</h2>
-      <p>สวัสดีค่ะ <strong>ชื่อ นางสาว สุจรรย์จิรา วงค์สกูล</strong>
-        <p>นักศึกษาคณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ รหัสนักศึกษา 67040233124</p>
-        <p>สนใจด้าน AI และการเข้าใจด้านโค้ด การนำความรู้ที่เรียนมาพัฒนาในการใช้ชีวิตให้สะดวกขึ้น และสร้างสิ่งใหม่ ๆ ที่ตอบโจทย์ตัวเอง</p>
-      <p>
-        <span class="tag">ภาษา: ไทย / English</span>
-        <span class="tag">สถานะ: นักศึกษา ปี 2</span>
-        <span class="tag">สนใจ: AI, HTML, Web Dev, UX/UI</span>
-      </p>
-    </section>
-
-    <section id="skills">
-      <h2>2. ทักษะ (Skills)</h2>
-      <ul>
-        <li><b>Programming:</b> Python, JavaScript, HTML, CSS</li>
-        <li><b>AI & Data:</b> TensorFlow, scikit-learn, UX/UI</li>
-        <li><b>Tools:</b> Git, VS Code, Google Colab</li>
-      </ul>
-    </section>
-
-    <section id="projects">
-      <h2>3. ผลงานที่ผ่านมา (Projects / Portfolio)</h2>
-      <ul>
-        <a href="https://www.figma.com/proto/IGrqIdGlRfW0xy652DzRgn/Untitled?node-id=1-2&starting-point-node-id=1%3A2">Fima การออกแบบ การซื้อเสื้อผ้า</a></p>
-    
-      </ul>
-    </section>
-
-    <section id="education">
-      <h2>4. การศึกษา (Education)</h2>
-      <p>ประถม โรงเรียนบ้านหนองสิมโนนสวรรค์ จ.บึงกาฬ<br>ป.1-ป.4 (2555 – 2558)</p>
-      <p>ประถม - โรงเรียนเทศบาลชัยมงคล จ.แพร่<br>ป.5-ป.6 (2559 – 2560)</p>
-      <p>มัธยมตอนต้น - โรงเรียนเทศบาลบ้านเชตวัน จ.แพร่<br>(2561 – 2563)</p>
-      <p>มัธยมตอนปลาย - โรงเรียนเซกา จ.บึงกาฬ<br>(2564 – 2566)</p>
-      <p>คณะวิทยาศาสตร์ สาขาวิชาคอมพิวเตอร์ — มหาวิทยาลัยของคุณ<br>ปริญญาตรี (2566 – ปัจจุบัน)</p>
-    </section>
-
-    <section id="activities">
-      <h2>5. กิจกรรมและผลงานอื่น ๆ (Activities / Achievements)</h2>
-      <ul>
-        <li>ผู้เข้ากีฬาวังแดง ปี 2567 เป็นตัวแทน คฑากร คณะวิทยาศาสตร์</li>
-        <img class="avatar" src="c:\Users\StealMS\Documents\งานปี 2\วังแดง.jpg" alt="avatar">
-        <li>ได้มีส่วนเกี่ยวข้อง กิจกรรมปฐมนิเทศนักศึกษาใหม่ ประจำปีการศึกษา 2568</li>
-      </ul>
-    </section>
-
-    <section id="contact">
-      <h2>6. ติดต่อ (Contact)</h2>
-      <p>📧 Email: 67040233124@udru.ac.th</a></p>
-      <p>🐙 GitHub: <a href="https://github.com/SuchanMin/SuchanMin.github.io" target="_blank">github.com/USERNAME</a></p>
-      <p>💼 LinkedIn / Portfolio: <a href="#">คลิกที่นี่</a></p>
-      <p>   เบอร์ติดต่อ : 080-802-2583</p>
-    </section>
-
-    <section id="career">
-      <h2>7. เป้าหมายอาชีพ (Career Interest)</h2>
-      <p>ต้องการทำงานด้าน UX/UI Designer หรือนักออกแบบกราฟิก และ วิศวกร Front-end</p>
-    </section>
-
-    <footer>
-      © 2025 สร้างโดย นางสาว สุจรรย์จิรา วงค์สกูล — Portfolio หน้าแรก GitHub.io
-    </footer>
+<nav id="nav">
+  <a href="#profile" class="active" data-th="โปรไฟล์" data-en="Profile"></a>
+  <a href="#fit" data-th="ความเหมาะสม" data-en="Job Fit"></a>
+  <a href="#skills" data-th="ทักษะ" data-en="Skills"></a>
+  <a href="#projects" data-th="ผลงาน" data-en="Projects"></a>
+  <a href="#education" data-th="การศึกษา" data-en="Education"></a>
+  <a href="#activities" data-th="กิจกรรม" data-en="Activities"></a>
+  <a href="#contact" data-th="ติดต่อ" data-en="Contact"></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-l="th" class="on">ไทย</button><button data-l="en">EN</button>
   </div>
+</nav>
+
+<div class="container">
+
+  <header id="profile">
+    <img class="avatar" id="avatar" src="pic/โปรไฟแนะนำ.jpg" alt="Profile photo">
+    <h1 data-th="นางสาว สุจรรย์จิรา วงค์สกูล" data-en="Suchanjira Wongsakul"></h1>
+    <p class="headline" data-th="นักศึกษา IT ปี 2 · สนใจ UX/UI, Front-end และ AI" data-en="Year-2 IT Student · UX/UI, Front-end &amp; AI"></p>
+    <span class="open"><i></i><span data-th="พร้อมฝึกงาน / เริ่มงาน" data-en="Open to internships / entry-level roles"></span></span>
+    <div class="btns">
+      <button class="btn primary" onclick="location.hash='#contact'" data-th="📩 ติดต่อฉัน" data-en="📩 Contact me"></button>
+      <button class="btn ghost" onclick="window.print()" data-th="⬇ บันทึกเป็น PDF" data-en="⬇ Save as PDF"></button>
+      <button class="btn ghost" id="shareBtn" data-th="🔗 คัดลอกลิงก์โปรไฟล์" data-en="🔗 Copy profile link"></button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="10">0</b><span data-th="ทักษะหลัก" data-en="Core skills"></span></div>
+      <div class="stat"><b data-count="1">0</b><span data-th="โปรเจกต์ออกแบบ" data-en="Design project"></span></div>
+      <div class="stat"><b data-count="2">0</b><span data-th="ภาษา (ไทย/อังกฤษ)" data-en="Languages (TH/EN)"></span></div>
+      <div class="stat"><b data-count="3">0</b><span data-th="กิจกรรมมหาวิทยาลัย" data-en="Campus activities"></span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2 data-th="1. แนะนำตัว" data-en="1. About me"></h2>
+    <p data-th="สวัสดีค่ะ นักศึกษาคณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ สนใจด้าน AI และการเข้าใจโค้ด การนำความรู้ที่เรียนมาพัฒนาให้ชีวิตสะดวกขึ้น และสร้างสิ่งใหม่ ๆ ที่ตอบโจทย์ผู้ใช้ รวมถึงการออกแบบและธุรกิจด้าน IT"
+       data-en="Hello! I'm an IT student in the Faculty of Science. I'm interested in AI and understanding code, using what I learn to make life easier, and building new things that solve real user needs — including design and IT business."></p>
+    <p>
+      <span class="tag" data-th="ภาษา: ไทย / English" data-en="Languages: Thai / English"></span>
+      <span class="tag" data-th="สถานะ: นักศึกษา ปี 2" data-en="Status: Year-2 student"></span>
+      <span class="tag" data-th="สนใจ: AI, HTML, Web Dev, UX/UI" data-en="Interests: AI, HTML, Web Dev, UX/UI"></span>
+    </p>
+  </section>
+
+  <section id="fit">
+    <h2 data-th="2. ฉันเหมาะกับตำแหน่งไหน? (ลองเลือกดู)" data-en="2. Am I a fit for your role? (try it)"></h2>
+    <div class="fit">
+      <div class="chips" id="roleChips"></div>
+      <div class="top">
+        <div class="ring" id="ring"><div id="ringTxt">0%</div></div>
+        <div>
+          <div class="verdict" id="verdict"></div>
+          <div class="hint" data-th="เส้นดำ = ระดับที่ตำแหน่งต้องการ · แถบสี = ระดับของฉัน (ประเมินตนเอง)" data-en="Black line = level the role needs · colored bar = my level (self-assessed)"></div>
+        </div>
+      </div>
+      <div id="needs"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 data-th="3. ทักษะ" data-en="3. Skills"></h2>
+    <div class="chips" id="skillFilter"></div>
+    <div class="skills" id="skillGrid"></div>
+    <p class="hint" data-th="คลิกการ์ดเพื่อดูรายละเอียด · กด 👍 เพื่อ Endorse ทักษะ" data-en="Click a card for details · tap 👍 to endorse a skill"></p>
+  </section>
+
+  <section id="projects">
+    <h2 data-th="4. ผลงาน" data-en="4. Projects"></h2>
+    <div class="cards">
+      <button class="card" id="figmaCard">
+        <div class="thumb">👗</div>
+        <div class="body">
+          <h3 data-th="ออกแบบแอปซื้อเสื้อผ้า (Figma)" data-en="Clothing Shopping App Design (Figma)"></h3>
+          <span class="tag">Figma</span><span class="tag">UX/UI</span><span class="tag">Prototype</span>
+          <div class="hint" data-th="คลิกเพื่อดูรายละเอียด" data-en="Click for details"></div>
+        </div>
+      </button>
+      <div class="card soon">
+        <div class="thumb">✨</div>
+        <div class="body"><h3 data-th="โปรเจกต์ถัดไป" data-en="Next project"></h3><div class="hint" data-th="เร็ว ๆ นี้" data-en="Coming soon"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 data-th="5. การศึกษา" data-en="5. Education"></h2>
+    <div class="tl" id="timeline"></div>
+    <p class="hint" data-th="คลิกแต่ละรายการเพื่อดูเพิ่มเติม" data-en="Click an item to expand"></p>
+  </section>
+
+  <section id="activities">
+    <h2 data-th="6. กิจกรรมและผลงานอื่น ๆ" data-en="6. Activities &amp; Achievements"></h2>
+    <ul>
+      <li data-th="ผู้เข้าร่วมกีฬาวังแดง ปี 2567 เป็นตัวแทนคฑากร คณะวิทยาศาสตร์" data-en="Wang Daeng Sports 2024 — Baton (Mace) bearer representing the Faculty of Science"></li>
+      <li data-th="มีส่วนร่วมในกิจกรรมปฐมนิเทศนักศึกษาใหม่ ปีการศึกษา 2568" data-en="Helped with the new-student orientation, academic year 2025"></li>
+      <li data-th="มีส่วนร่วมในการต้อนรับน้อง" data-en="Took part in welcoming freshmen"></li>
+    </ul>
+    <div class="gallery">
+      <figure data-src="pic/วังแดง.jpg"><img src="pic/วังแดง.jpg" alt="" loading="lazy"><figcaption data-th="กีฬาวังแดง 2567" data-en="Wang Daeng Sports 2024"></figcaption></figure>
+      <figure data-src="pic/30579.jpg"><img src="pic/30579.jpg" alt="" loading="lazy"><figcaption data-th="กิจกรรมรับน้อง" data-en="Freshmen welcoming"></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 data-th="7. ติดต่อ" data-en="7. Contact"></h2>
+    <div class="contact">
+      <div class="crow"><span>📧 67040233124@udru.ac.th</span><button class="btn ghost" data-copy="67040233124@udru.ac.th" data-th="คัดลอก" data-en="Copy"></button></div>
+      <div class="crow"><span>📞 080-802-2583</span><button class="btn ghost" data-copy="080-802-2583" data-th="คัดลอก" data-en="Copy"></button></div>
+      <div class="crow"><span>🐙 GitHub</span><a class="btn ghost" href="https://github.com/SuchanMin/SuchanMin.github.io" target="_blank" rel="noopener">github.com/SuchanMin</a></div>
+    </div>
+  </section>
+
+  <section id="career">
+    <h2 data-th="8. เป้าหมายอาชีพ" data-en="8. Career goals"></h2>
+    <p data-th="ต้องการทำงานด้าน UX/UI Designer หรือนักออกแบบกราฟิก และวิศวกร Front-end" data-en="I aim to work as a UX/UI Designer, graphic designer, or Front-end engineer."></p>
+  </section>
+
+  <footer data-th="© 2025 สร้างโดย นางสาว สุจรรย์จิรา วงค์สกูล — Portfolio บน GitHub.io" data-en="© 2025 Built by Suchanjira Wongsakul — Portfolio on GitHub.io"></footer>
+</div>
+
+<!-- Modal & Lightbox -->
+<div class="overlay" id="modalWrap"><div class="modal" role="dialog" aria-modal="true">
+  <button class="x" aria-label="close">✕</button>
+  <h3 data-th="ออกแบบแอปซื้อเสื้อผ้า" data-en="Clothing Shopping App Design"></h3>
+  <p data-th="ออกแบบ UX/UI และ Prototype แอปพลิเคชันสำหรับซื้อเสื้อผ้าด้วย Figma เน้นขั้นตอนเลือกสินค้าและชำระเงินให้ใช้งานง่าย"
+     data-en="UX/UI design and interactive prototype of a clothing-shopping app in Figma, focusing on easy browsing and checkout flow."></p>
+  <p><span class="tag">Figma</span><span class="tag">UX/UI</span><span class="tag">Prototype</span></p>
+  <a class="btn primary" target="_blank" rel="noopener" href="https://www.figma.com/proto/IGrqIdGlRfW0xy652DzRgn/Untitled?node-id=1-2&starting-point-node-id=1%3A2" data-th="เปิดดู Prototype ↗" data-en="Open prototype ↗"></a>
+</div></div>
+<div class="overlay" id="lightbox"><img alt=""></div>
+<div id="toast"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let lang='th';
+try{lang=localStorage.getItem('lang')||((navigator.language||'th').startsWith('th')?'th':'en');}catch(e){}
+const T=(o)=>o[lang];
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800);}
+
+/* ---------- data ---------- */
+const skills=[
+ {id:'html',n:'HTML',cat:'prog',v:80,d:{th:'โครงสร้างหน้าเว็บ, semantic tags',en:'Page structure, semantic tags'}},
+ {id:'css',n:'CSS',cat:'prog',v:75,d:{th:'จัด layout, animation, responsive',en:'Layout, animation, responsive design'}},
+ {id:'js',n:'JavaScript',cat:'prog',v:65,d:{th:'โต้ตอบกับผู้ใช้, จัดการ DOM',en:'User interaction, DOM scripting'}},
+ {id:'py',n:'Python',cat:'prog',v:65,d:{th:'เขียนสคริปต์และงานด้านข้อมูล',en:'Scripting and data tasks'}},
+ {id:'c',n:'C',cat:'prog',v:50,d:{th:'พื้นฐานการเขียนโปรแกรม',en:'Programming fundamentals'}},
+ {id:'ux',n:'UX/UI',cat:'design',v:70,d:{th:'ออกแบบหน้าจอและประสบการณ์ผู้ใช้',en:'Screen and user-experience design'}},
+ {id:'figma',n:'Figma',cat:'design',v:70,d:{th:'ทำ wireframe และ prototype',en:'Wireframes and prototypes'}},
+ {id:'tf',n:'TensorFlow',cat:'ai',v:40,d:{th:'พื้นฐานโมเดล deep learning',en:'Deep-learning basics'}},
+ {id:'sk',n:'scikit-learn',cat:'ai',v:40,d:{th:'พื้นฐาน machine learning',en:'Machine-learning basics'}},
+ {id:'git',n:'Git / GitHub',cat:'tools',v:60,d:{th:'เก็บงานและเผยแพร่เว็บบน GitHub Pages',en:'Version control and GitHub Pages hosting'}},
+ {id:'vs',n:'VS Code',cat:'tools',v:80,d:{th:'เครื่องมือเขียนโค้ดหลัก',en:'Main code editor'}},
+ {id:'colab',n:'Google Colab',cat:'tools',v:60,d:{th:'รันงาน Python / AI บนคลาวด์',en:'Running Python / AI notebooks'}},
+];
+const cats={all:{th:'ทั้งหมด',en:'All'},prog:{th:'Programming',en:'Programming'},design:{th:'Design',en:'Design'},ai:{th:'AI & Data',en:'AI & Data'},tools:{th:'Tools',en:'Tools'}};
+const roles={
+ ux:{n:{th:'UX/UI Designer',en:'UX/UI Designer'},need:{ux:85,figma:80,html:50,css:50,js:30}},
+ fe:{n:{th:'Front-end Developer',en:'Front-end Developer'},need:{html:80,css:80,js:75,git:60,ux:50}},
+ ai:{n:{th:'AI / Data Intern',en:'AI / Data Intern'},need:{py:75,tf:60,sk:60,git:50,colab:50}},
+};
+const edu=[
+ {y:'2555–2558',t:{th:'ประถม · โรงเรียนบ้านหนองสิมโนนสวรรค์ จ.บึงกาฬ',en:'Primary · Ban Nong Sim Non Sawan School, Bueng Kan'},m:{th:'ป.1–ป.4',en:'Grades 1–4'}},
+ {y:'2559–2560',t:{th:'ประถม · โรงเรียนเทศบาลชัยมงคล จ.แพร่',en:'Primary · Chaimongkhon Municipal School, Phrae'},m:{th:'ป.5–ป.6',en:'Grades 5–6'}},
+ {y:'2561–2563',t:{th:'มัธยมต้น · โรงเรียนเทศบาลบ้านเชตวัน จ.แพร่',en:'Lower secondary · Ban Chetawan Municipal School, Phrae'},m:{th:'ม.1–ม.3',en:'Grades 7–9'}},
+ {y:'2564–2566',t:{th:'มัธยมปลาย · โรงเรียนเซกา จ.บึงกาฬ',en:'Upper secondary · Seka School, Bueng Kan'},m:{th:'ม.4–ม.6',en:'Grades 10–12'}},
+ {y:'2566–ปัจจุบัน',yEn:'2023–Present',cur:1,t:{th:'ปริญญาตรี · คณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ',en:'Bachelor · Faculty of Science, Information Technology'},m:{th:'รหัสนักศึกษา 67040233124 · ปัจจุบันชั้นปีที่ 2',en:'Student ID 67040233124 · currently Year 2'}},
+];
+let curRole='ux', curCat='all';
+let endorsed={};try{endorsed=JSON.parse(localStorage.getItem('endorsed')||'{}')}catch(e){}
+
+/* ---------- render ---------- */
+function renderStatic(){
+  document.documentElement.lang=lang;
+  $$('[data-th]').forEach(el=>{el.innerHTML=el.dataset[lang]});
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.title=lang==='th'?'Portfolio | สุจรรย์จิรา วงค์สกูล':'Portfolio | Suchanjira Wongsakul';
+}
+function renderSkillFilter(){
+  $('#skillFilter').innerHTML=Object.keys(cats).map(k=>`<button class="chip ${k===curCat?'on':''}" data-c="${k}">${T(cats[k])}</button>`).join('');
+}
+function renderSkills(){
+  const list=skills.filter(s=>curCat==='all'||s.cat===curCat);
+  $('#skillGrid').innerHTML=list.map(s=>`
+   <div class="skill" data-id="${s.id}">
+     <div class="row"><span>${s.n}</span>
+       <button class="endorse ${endorsed[s.id]?'done':''}" data-e="${s.id}">👍 ${endorsed[s.id]?1:0}</button></div>
+     <div class="bar"><div data-w="${s.v}"></div></div>
+     <small>${T(s.d)} · ${s.v}%</small>
+   </div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#skillGrid .bar>div').forEach(b=>b.style.width=b.dataset.w+'%')));
+}
+function renderRoles(){
+  $('#roleChips').innerHTML=Object.keys(roles).map(k=>`<button class="chip ${k===curRole?'on':''}" data-r="${k}">${T(roles[k].n)}</button>`).join('');
+  const r=roles[curRole], ids=Object.keys(r.need);
+  let have=0,need=0;
+  $('#needs').innerHTML=ids.map(id=>{
+    const s=skills.find(x=>x.id===id), n=r.need[id];
+    have+=Math.min(s.v,n); need+=n;
+    const cls=s.v>=n?'ok':s.v>=n*.75?'mid':'low';
+    return `<div class="need"><span>${s.n}</span>
+      <div class="track"><div class="have ${cls}" style="width:${s.v}%"></div><div class="mark" style="left:${n}%"></div></div>
+      <span>${s.v}/${n}</span></div>`;
+  }).join('');
+  const pct=Math.round(have/need*100);
+  $('#ring').style.setProperty('--p',pct);
+  $('#ringTxt').textContent=pct+'%';
+  const msg=pct>=85?{th:'✅ เหมาะสมมาก — พร้อมสัมภาษณ์',en:'✅ Strong fit — ready to interview'}
+    :pct>=70?{th:'👍 เหมาะสม — พร้อมเรียนรู้เพิ่มระหว่างฝึกงาน',en:'👍 Good fit — ready to grow on the job'}
+    :{th:'🌱 กำลังพัฒนา — เหมาะกับตำแหน่งฝึกงาน',en:'🌱 Growing — a fit for an internship'};
+  $('#verdict').textContent=T(msg);
+}
+function renderTimeline(){
+  $('#timeline').innerHTML=edu.map((e,i)=>`
+   <div class="tl-item ${e.cur?'current':''}" data-i="${i}">
+     <b>${lang==='en'&&e.yEn?e.yEn:e.y}</b><div>${T(e.t)}</div><div class="more">${T(e.m)}</div>
+   </div>`).join('');
+}
+function renderAll(){renderStatic();renderSkillFilter();renderSkills();renderRoles();renderTimeline();}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const lb=t.closest('.lang button');
+  if(lb){lang=lb.dataset.l;try{localStorage.setItem('lang',lang)}catch(_){};renderAll();return;}
+  const c=t.closest('#skillFilter .chip'); if(c){curCat=c.dataset.c;renderSkillFilter();renderSkills();return;}
+  const r=t.closest('#roleChips .chip'); if(r){curRole=r.dataset.r;renderRoles();return;}
+  const en=t.closest('.endorse'); if(en){
+    const id=en.dataset.e; endorsed[id]=!endorsed[id];
+    try{localStorage.setItem('endorsed',JSON.stringify(endorsed))}catch(_){}
+    en.classList.toggle('done',!!endorsed[id]); en.textContent='👍 '+(endorsed[id]?1:0);
+    toast(endorsed[id]?(lang==='th'?'ขอบคุณที่ Endorse ค่ะ 💜':'Thanks for the endorsement 💜'):(lang==='th'?'ยกเลิกแล้ว':'Removed'));
+    return;}
+  const sk=t.closest('.skill'); if(sk){sk.classList.toggle('open');return;}
+  const tl=t.closest('.tl-item'); if(tl){tl.classList.toggle('open');return;}
+  if(t.closest('#figmaCard')){$('#modalWrap').classList.add('show');return;}
+  if(t.closest('.x')||t===$('#modalWrap')){$('#modalWrap').classList.remove('show');return;}
+  const fig=t.closest('.gallery figure'); if(fig){openLB(fig.dataset.src);return;}
+  if(t.id==='avatar'){openLB(t.src);return;}
+  if(t===$('#lightbox')||t.closest('#lightbox')){$('#lightbox').classList.remove('show');return;}
+  const cp=t.closest('[data-copy]'); if(cp){
+    (navigator.clipboard?navigator.clipboard.writeText(cp.dataset.copy):Promise.reject()).then(
+      ()=>toast(lang==='th'?'คัดลอกแล้ว ✓':'Copied ✓'),
+      ()=>toast(cp.dataset.copy));
+    return;}
+  if(t.closest('#shareBtn')){
+    const url=location.href.split('#')[0];
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(
+      ()=>toast(lang==='th'?'คัดลอกลิงก์แล้ว ✓':'Link copied ✓'),()=>toast(url));
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.overlay').forEach(o=>o.classList.remove('show'))});
+function openLB(src){const lb=$('#lightbox');$('img',lb).src=src;lb.classList.add('show');}
+
+/* active nav on scroll */
+const secs=$$('header#profile, section[id]');
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){$$('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}
+}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* count-up stats */
+function countUp(){
+  $$('[data-count]').forEach(el=>{
+    const end=+el.dataset.count;let n=0;
+    const step=setInterval(()=>{n++;el.textContent=n;if(n>=end)clearInterval(step)},60);
+  });
+}
+
+renderAll();
+countUp();
+</script>
 </body>
 </html>
